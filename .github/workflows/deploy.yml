@@ -99,6 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEPLOY_STATUS: ${{ job.status }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           TODAY=$(date +%Y-%m-%d)
 
@@ -109,5 +110,6 @@ jobs:
           fi
 
           gh issue create \
+            --repo "${{ github.repository }}" \
             --title "$TODAY - Deployment: $STATUS" \
-            --body "URL: ${{ steps.deployment.outputs.page_url }}"
+            --body "URL: $PAGE_URL"
