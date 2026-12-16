@@ -1,7 +1,5 @@
 # CorpX Documentation
 
-# CorpX Documentation
-
 ## Project Deliverables & Links
 
 - **Public GitHub Repository:** https://github.com/nidarshan-work/udacity-github-actions
